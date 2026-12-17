@@ -3,8 +3,8 @@ const {sin,cos,exp,PI}=Math;
 function draw(scene=0){
   const width=canvas.clientWidth,height=canvas.clientHeight,scale=Math.min(2,devicePixelRatio);
   canvas.width=width*scale;canvas.height=height*scale;context.scale(scale,scale);
-  const mobile=width<=760, size=mobile?Math.min(width*1.46,height*.78):Math.min(width*.69,height*1.17);
-  const center=width*(mobile?.62:.756), horizon=mobile?height-204:height*.47;
+  const mobile=width<=820, size=mobile?Math.min(width*1.46,660):Math.min(width*.69,height*1.17);
+  const center=width*(mobile?.58:.756), horizon=mobile?document.querySelector('.hero figure').offsetTop-68:height*.44;
   context.translate(center,horizon);context.scale(size,size);
   let seed=3421;
   const random=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -41,11 +41,4 @@ function draw(scene=0){
   const fade=context.createLinearGradient(0,.17,0,(height-horizon)/size);fade.addColorStop(0,'#07131e00');fade.addColorStop(1,'#07131e');context.fillStyle=fade;context.fillRect(-1,.17,2,1);
 }
 let currentScene=0;
-draw();window.addEventListener('resize',()=>draw(currentScene));
-const anchors=[...document.querySelectorAll('nav a')];
-anchors.at(-1).textContent='运动生活';
-function track(){
-  const current=anchors.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.4).pop();
-  for(const link of anchors)link.classList.toggle('active',link===current);
-}
-track();window.addEventListener('scroll',track,{passive:true});
+new ResizeObserver(()=>draw(currentScene)).observe(canvas);
