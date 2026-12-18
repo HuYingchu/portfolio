@@ -191,3 +191,38 @@ dialog p { text-align: center; font-size: .93rem; margin-top: 10px; color: var(-
   html { scroll-behavior: auto }
   * { transition: none !important }
 }
+
+/* FieldPulse */
+@media (min-width:981px) {
+  #study .project-grid { grid-template-columns: minmax(0,1.32fr) minmax(0,1fr) }
+}
+#study .actions { flex-wrap:wrap }
+#study .slide { aspect-ratio:16/9 }
+#study .zoom:hover img { transform:none }
+#study .zoom::after { bottom:auto; top:10%; right:25%; background:#080e16e6; border:1px solid #eee3; font-size:.74rem }
+#study .controls .autoplay { font-size:13px; color:var(--gold) }
+#study .field-source { font-size:.76rem; color:var(--muted); display:block; margin-top:5px }
+#study figcaption { min-height:6.4em }
+.field-view[open] { display:flex; flex-direction:column; gap:10px; max-height:96dvh; width:min(96vw,1400px); padding:14px; overflow:hidden }
+.view-top,.view-bottom { display:flex; align-items:center; gap:12px; flex:none }
+.view-top span { color:var(--gold); font-weight:600; margin-right:auto; line-height:1.4 }
+.field-view button { flex:none; font-size:1.45rem }
+.field-view .size { width:auto; padding:0 13px; border-radius:22px; font-size:.85rem }
+.view-image { min-height:0; display:flex; overflow:auto; background:#08101b; overscroll-behavior:contain }
+.view-image img { cursor:zoom-in; margin:auto; aspect-ratio:16/9; max-height:min(71dvh,calc(96dvh - 180px)); flex-shrink:0 }
+.view-image .native { width:max(1280px,132vw); height:auto; max-height:none; cursor:zoom-out }
+.view-bottom p { margin:0 auto; text-align:left; line-height:1.6 }
+html:has(.field-view[open]) { overflow:hidden }
+@media (max-width:540px) {
+  #study .controls { gap:4px }
+  #study .controls .count { letter-spacing:0; font-size:.72rem; margin:0 }
+  #study .controls .point { width:clamp(13px,4.3vw,22px) }
+  #study .point::before { width:75% }
+  #study .controls button:not(.point) { width:clamp(29px,9vw,38px); height:clamp(29px,9vw,38px) }
+  #study figcaption { min-height:7.5em }
+  .field-view[open] { padding:8px; width:98vw; max-width:98vw }
+  .view-top,.view-bottom { gap:6px; font-size:.82rem }
+  .view-bottom p { font-size:.82rem }
+  .field-view .size { font-size:.76rem; padding:0 7px }
+}
+@media (max-height:490px) { .view-bottom p { font-size:.77rem } .field-view[open] { gap:4px; padding:6px } }

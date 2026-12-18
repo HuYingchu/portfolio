@@ -15,9 +15,11 @@ const galleries = {
     { title: '把预警交给运营', text: '名单定时推送到钉钉文档，召回结果回填到看板，便于复盘各档用户的表现。', graphic: 'recall' }
   ],
   field: [
-    { title: '从全省找到一块田', text: '地图覆盖浙江省约 220 万个地块，可以从省级统计查到乡镇。', graphic: 'plots' },
-    { title: '读懂作物的生长曲线', text: '曲线的峰谷帮助划分生长周期，上升和下降的幅度则用来判断作物的生长阶段。', graphic: 'season' },
-    { title: '跟踪变化', text: '当地表信号持续偏离原来的规律，系统会重新识别种植类型。', graphic: 'change' }
+    { title: '浙江有多少块耕地？', text: '禾脉收录了浙江省约 220 万块耕地。地图上颜色越深，这个区县的耕地块数就越多。', image: 'fieldpulse-01.jpg', alt: '浙江省 2,203,312 块耕地的区县分布图', focus: [.15,.60] },
+    { title: '把范围缩小到良渚', text: '依次选择杭州、余杭区和良渚街道，统计范围缩小到 6,510 块耕地。放大地图，各地块的颜色标出了作物的生长阶段。', image: 'fieldpulse-02.jpg', alt: '良渚街道耕地统计和生长阶段图层', focus: [.16,.60] },
+    { title: '晚稻种在哪里？', text: '切换到种植类型，绿色标出晚稻田。2026 年下半年，晚稻占良渚街道耕地面积的 33.99%。', image: 'fieldpulse-03.jpg', alt: '晚稻种植分布与当期作物面积占比', focus: [.16,.69] },
+    { title: '今年长得怎么样？', text: '我用历年卫星观测估算作物在这个时节的长势，再与当期观测对比。左侧是差异的分布，右侧可以查看哪些田块长势偏弱。', image: 'fieldpulse-04.jpg', alt: '作物长势相对模型预期的偏差分布与分级地图', focus: [.16,.63] },
+    { title: '点开一块晚稻田', text: '2026 年 12 月 6 日的观测显示，红框里这块田的晚稻处于休眠期，长势比常年同期低 3.6%。信息卡还列出了生长阶段判断的置信度。', image: 'fieldpulse-05.jpg', alt: '晚稻地块观测卡，生长阶段为休眠期，长势较常年偏弱 3.6%', focus: [.657,.43] }
   ],
   sports: [
     { title: '篮球 · 山水杯', text: '和队友一起拿下浙江大学山水杯篮球赛冠军，我也获得了 MVP。', graphic: 'basket' },
@@ -62,18 +64,6 @@ function diagram(name) {
       + label(36,167,signals ? '51 个特征' : '150+ 项',60)
       + label(38,219,signals ? '4 类行为信号' : '埋点配置与迭代',24,mint)
       + items.map((item,index)=>node(465,27 + index*72,item,mint)).join('');
-  } else if (name === 'plots') {
-    background = '#112321';
-    body = '<g transform="translate(425 -90) rotate(28)">'+Array.from({length:36},(_,index)=>
-      `<rect x="${index%6*70}" y="${Math.floor(index/6)*79}" width="66" height="74" rx="5" fill="${['#6ab69e','#859d5e','#3c806e','#35675b','#dab775'][index*13%5]}" opacity=".82"/>`).join('')+'</g>'
-      + label(34,60,'地块示意',23,mint)+label(34,166,'约 220 万',46)+label(34,215,'浙江省监测地块',21,mint);
-  } else if (name === 'season' || name === 'change') {
-    const season = name === 'season';
-    background = '#102421';
-    body = label(36,57,season ? 'EVI 生长曲线 · 示意' : '结构断点 · 示意',26,mint)
-      + path('M42 95V278H638','#66877f')
-      + path(season ? 'M43 254C176 254 195 92 335 98S493 242 634 251' : 'M43 190Q118 50 193 190T343 190T493 190T638 190',mint,5)
-      + (season ? label(86,155,'生长') + label(507,155,'收获') : path('M342 86V275M343 190L365 251L449 231L532 254L636 233',gold,4)+label(374,212,'持续偏离',22,gold));
   } else {
     const [sport, result, event] = {
       basket: ['BASKETBALL','MVP','山水杯篮球赛'],
@@ -89,7 +79,49 @@ function diagram(name) {
   return `<svg viewBox="0 0 680 360" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="360" fill="${background}"/>${body}</svg>`;
 }
 
-function createSlide(item) {
+function fieldViewer(items, start, sync) {
+  let current = start;
+  const box = document.createElement('dialog');
+  box.className = 'field-view';
+  box.setAttribute('aria-label','禾脉实景大图');
+  box.innerHTML = '<div class="view-top"><span></span><button class="size"></button><button class="exit" aria-label="关闭大图">×</button></div><div class="view-image"><img alt=""></div><div class="view-bottom"><button aria-label="上一张">‹</button><p aria-live="polite"></p><button aria-label="下一张">›</button></div>';
+  document.body.append(box);
+  const frame = box.querySelector('.view-image'), photo = frame.firstChild;
+  const size = box.querySelector('.size');
+  function zoom(active) {
+    photo.classList.toggle('native',active);
+    size.textContent = active ? '适应窗口' : '查看细节';
+    const [x,y] = items[current].focus;
+    frame.scrollLeft = active ? photo.width*x-frame.clientWidth/2 : 0;
+    frame.scrollTop = active ? photo.height*y-frame.clientHeight/2 : 0;
+  }
+  function render(i) {
+    current = (i + items.length) % items.length;
+    const item = items[current];
+    photo.src = item.image;
+    photo.alt = item.alt;
+    box.querySelector('span').textContent = '0'+(current+1)+' / 05　'+item.title;
+    box.querySelector('p').textContent = item.text;
+    zoom(innerWidth < 780);
+  }
+  const [back,forward] = box.querySelectorAll('.view-bottom button');
+  back.onclick = () => render(current-1);
+  forward.onclick = () => render(current+1);
+  size.onclick = photo.onclick = () => zoom(!photo.classList.contains('native'));
+  box.querySelector('.exit').onclick = () => box.close();
+  box.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      render(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  };
+  box.onclick = e => { if (e.target === box) box.close(); };
+  box.onclose = () => { box.remove(); sync(current); };
+  box.showModal();
+  render(start);
+}
+
+function createSlide(item, open) {
   const slide = document.createElement('div');
   slide.className = 'slide';
   if (!item.image) {
@@ -106,6 +138,7 @@ function createSlide(item) {
   zoom.append(image);
   slide.append(zoom);
   zoom.addEventListener('click', () => {
+    if (open) return open();
     const full = viewer.querySelector('img');
     full.src = item.image;
     full.alt = item.alt;
@@ -121,7 +154,12 @@ function makeGallery(figure) {
   const profile = group === 'profile' && !items.every(item => item.image);
   const track = document.createElement('div');
   track.className = 'track';
-  if (!profile) items.forEach(item => track.append(createSlide(item)));
+  const field = group === 'field';
+  let timer, autoplay = false, visible = false;
+  if (!profile) items.forEach((item,i) => track.append(createSlide(item, field ? () => {
+    togglePlay(false);
+    fieldViewer(items,i,goTo);
+  } : null)));
   const controls = document.createElement('div');
   controls.className = 'controls';
   controls.innerHTML = `<span class="count"></span><div class="points"></div>
@@ -152,6 +190,9 @@ function makeGallery(figure) {
     }
     controls.querySelector('.count').textContent = '0' + (index+1) + ' / 0' + items.length;
     points.forEach((button,number) => button.setAttribute('aria-pressed', String(number === index)));
+    if (field) Array.from(track.children).forEach((slide,i) => {
+      slide.querySelector('button').tabIndex = i === index ? 0 : -1;
+    });
     const heading = document.createElement('b');
     heading.textContent = item.title;
     caption.replaceChildren(heading, item.text);
@@ -164,7 +205,42 @@ function makeGallery(figure) {
       caption.append(credit);
     }
   }
-  function goTo(position) {
+  function schedule() {
+    clearInterval(timer);
+    if (visible && autoplay && !document.hidden)
+      timer = setInterval(() => goTo(index+1,true),7500);
+  }
+  function togglePlay(value) {
+    autoplay = value;
+    play.textContent = value ? 'Ⅱ' : '▶';
+    play.title = value ? '暂停轮播' : '自动播放';
+    play.setAttribute('aria-label', play.title);
+    caption.setAttribute('aria-live', value ? 'off' : 'polite');
+    schedule();
+  }
+  let play;
+  if (field) {
+    play = document.createElement('button');
+    play.className = 'autoplay';
+    controls.insertBefore(play,previous);
+    play.onclick = () => togglePlay(!autoplay);
+    togglePlay(false);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio > .25;
+        schedule();
+      }, {threshold:[0,.26]}).observe(figure);
+    } else visible = true;
+    document.addEventListener('visibilitychange',schedule);
+    track.addEventListener('pointerdown',() => togglePlay(false));
+    track.addEventListener('wheel',e => { if (e.deltaX) togglePlay(false); },{passive:true});
+    const stamp = document.createElement('small');
+    stamp.className = 'field-source';
+    stamp.textContent = '禾脉系统实景 · 数据更新于 2026 年 12 月 17 日';
+    figure.append(stamp);
+  }
+  function goTo(position, auto = false) {
+    if (field && !auto) togglePlay(false);
     const target = (position + items.length) % items.length;
     if (profile) return display(target);
     const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
