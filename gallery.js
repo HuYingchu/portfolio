@@ -1,29 +1,22 @@
 const galleries = {
   profile: [
-    { title: '遥感里的我', text: '读研时，我把一年里的卫星观测连起来，看一块田怎样从播种走到收获。' },
-    { title: '业务里的我', text: '在迅雷，我关注付费用户离开之前，聊天、送礼和游戏行为发生了什么变化。' },
-    { title: '球场上的我', text: '离开电脑，我会换上球鞋。篮球之外，我也参加排球和触式橄榄球比赛。' }
+    { title: '农业遥感', text: '浙江大学硕士研究项目 · 禾脉作物监测平台，覆盖全省 220 万余块耕地。' },
+    { title: '数据分析', text: '迅雷语音社交事业部 · 付费用户分层、行为分析与流失预警。' },
+    { title: '校园体育', text: '浙江大学「山水杯」篮球赛冠军、MVP，「卓华杯」排球联赛冠军。' }
   ],
   prompt: [
-    { title: '从一句想法到一组镜头', text: '创作者提供剧情、参考图和台词，助手把这些要求整理成可用于生成视频的提示词。', image: 'prompt-master.jpg', alt: '提示词大师产品操作界面', credit: 'https://mcauliffe-yzk.github.io/yzk_portfolio/' },
-    { title: '为什么先规划，再检索？', text: '先确定镜头和叙事节奏，才能按时长和风格找案例。通过全部审查的文稿直接交付，无需重写。', graphic: 'workflow' },
-    { title: '每次定稿平均少试两次', text: '在 30 组对照测试中，平均尝试次数从 3.5 次降至 1.5 次，减少约 57%。', graphic: 'comparison' }
+    { title: 'AI 视频提示词生成', text: '结合剧情、参考图与台词生成分镜计划及视频提示词。', image: 'prompt-master.jpg', alt: '提示词大师产品操作界面', credit: 'https://mcauliffe-yzk.github.io/yzk_portfolio/' },
+    { title: '六阶段 Agent 工作流', text: '根据分镜需求检索影视案例，生成提示词并执行十维审查。', graphic: 'workflow' },
+    { title: '生成效率评测', text: '30 组对照测试中，平均生成尝试次数从 3.5 次降至 1.5 次，减少约 57%。', graphic: 'comparison' }
   ],
   xunlei: [
-    { title: '先看清用户行为', text: '从新增到复购，统一埋点口径后，就能按渠道和地区对比各环节的表现。', graphic: 'funnel' },
-    { title: '寻找流失信号', text: '从付费、聊天、送礼和游戏中提取特征，再按消费层级寻找预警阈值。', graphic: 'signals' },
-    { title: '把预警交给运营', text: '名单定时推送到钉钉文档，召回结果回填到看板，便于复盘各档用户的表现。', graphic: 'recall' }
-  ],
-  field: [
-    { title: '浙江有多少块耕地？', text: '禾脉收录了浙江省约 220 万块耕地。地图上颜色越深，这个区县的耕地块数就越多。', image: 'fieldpulse-01.jpg', alt: '浙江省 2,203,312 块耕地的区县分布图', focus: [.15,.60] },
-    { title: '把范围缩小到良渚', text: '依次选择杭州、余杭区和良渚街道，统计范围缩小到 6,510 块耕地。放大地图，各地块的颜色标出了作物的生长阶段。', image: 'fieldpulse-02.jpg', alt: '良渚街道耕地统计和生长阶段图层', focus: [.16,.60] },
-    { title: '晚稻种在哪里？', text: '切换到种植类型，绿色标出晚稻田。2026 年下半年，晚稻占良渚街道耕地面积的 33.99%。', image: 'fieldpulse-03.jpg', alt: '晚稻种植分布与当期作物面积占比', focus: [.16,.69] },
-    { title: '今年长得怎么样？', text: '我用历年卫星观测估算作物在这个时节的长势，再与当期观测对比。左侧是差异的分布，右侧可以查看哪些田块长势偏弱。', image: 'fieldpulse-04.jpg', alt: '作物长势相对模型预期的偏差分布与分级地图', focus: [.16,.63] },
-    { title: '点开一块晚稻田', text: '2026 年 12 月 6 日的观测显示，红框里这块田的晚稻处于休眠期，长势比常年同期低 3.6%。信息卡还列出了生长阶段判断的置信度。', image: 'fieldpulse-05.jpg', alt: '晚稻地块观测卡，生长阶段为休眠期，长势较常年偏弱 3.6%', focus: [.657,.43] }
+    { title: '经营指标看板', text: '按渠道和地区分析新增、活跃、付费及复购表现。', graphic: 'funnel' },
+    { title: '流失预警模型', text: '提取 51 个用户行为特征，按付费层级筛选预警阈值。', graphic: 'signals' },
+    { title: '召回效果跟踪', text: '自动推送预警名单，回填召回结果，分层跟踪运营效果。', graphic: 'recall' }
   ],
   sports: [
-    { title: '篮球 · 山水杯', text: '和队友一起拿下浙江大学山水杯篮球赛冠军，我也获得了 MVP。', graphic: 'basket' },
-    { title: '排球 · 卓华杯', text: '从篮球场换到排球场，和队友一起拿下校内排球联赛冠军。', graphic: 'volley' },
+    { title: '篮球 · 山水杯', text: '浙江大学「山水杯」篮球赛冠军、MVP。', graphic: 'basket' },
+    { title: '排球 · 卓华杯', text: '浙江大学「卓华杯」排球联赛冠军。', graphic: 'volley' },
     { title: '田径 · 跳高与跳远', text: '院运会跳高冠军，校运会跳远第四名。', graphic: 'track' }
   ]
 };
@@ -91,7 +84,7 @@ function fieldViewer(items, start, sync) {
   function zoom(active) {
     photo.classList.toggle('native',active);
     size.textContent = active ? '适应窗口' : '查看细节';
-    const [x,y] = items[current].focus;
+    const [x,y] = items[current].focus || [.5,.5];
     frame.scrollLeft = active ? photo.width*x-frame.clientWidth/2 : 0;
     frame.scrollTop = active ? photo.height*y-frame.clientHeight/2 : 0;
   }
@@ -100,9 +93,12 @@ function fieldViewer(items, start, sync) {
     const item = items[current];
     photo.src = item.image;
     photo.alt = item.alt;
-    box.querySelector('span').textContent = '0'+(current+1)+' / 05　'+item.title;
+    box.querySelector('span').textContent = '0'+(current+1)+' / 0'+items.length+'　'+item.title;
     box.querySelector('p').textContent = item.text;
-    zoom(innerWidth < 780);
+    const startZoom = innerWidth < 780 && !!item.focus;
+    photo.style.aspectRatio=item.image.endsWith(".webp")?"4290/1856":"16/9";
+    photo.onload = () => zoom(startZoom);
+    zoom(startZoom);
   }
   const [back,forward] = box.querySelectorAll('.view-bottom button');
   back.onclick = () => render(current-1);
@@ -121,7 +117,7 @@ function fieldViewer(items, start, sync) {
   render(start);
 }
 
-function createSlide(item, open) {
+function createSlide(item) {
   const slide = document.createElement('div');
   slide.className = 'slide';
   if (!item.image) {
@@ -138,7 +134,6 @@ function createSlide(item, open) {
   zoom.append(image);
   slide.append(zoom);
   zoom.addEventListener('click', () => {
-    if (open) return open();
     const full = viewer.querySelector('img');
     full.src = item.image;
     full.alt = item.alt;
@@ -148,18 +143,118 @@ function createSlide(item, open) {
   return slide;
 }
 
+// Each collection is an ordered gallery with a single, short caption per image.
+const fieldCollections = [
+  {name:'系统实景', items:[
+    {title:'全省总览', label:'浙江 · 11 个地市', text:'汇总浙江 11 市耕地数量与面积，按区县展示地块分布。',image:'fieldpulse-01.jpg',focus:[.15,.6]},
+    {title:'区域筛选', label:'省、市、县、乡', text:'支持省、市、县、乡四级筛选，图中为杭州市良渚街道 6,510 块耕地。',image:'fieldpulse-02.jpg',focus:[.16,.62]},
+    {title:'作物分布', label:'晚稻面积占比', text:'良渚街道 2026 年下半年晚稻面积占耕地面积的 33.99%，绿色为晚稻田。',image:'fieldpulse-03.jpg',focus:[.16,.7]},
+    {title:'长势对比', label:'当期与常年同期', text:'对比当期与常年同期长势，定位长势偏低的地块。',image:'fieldpulse-04.jpg',focus:[.16,.63]},
+    {title:'地块查询', label:'单块晚稻田', text:'单地块查询示例 · 2026 年 12 月 6 日，该地块晚稻长势较常年同期低 3.6%。',image:'fieldpulse-05.jpg',focus:[.657,.43]}
+  ]},
+  {name:'研究图解', items:[
+    {title:'卫星观测',label:'S-CCD 2.0',text:'基于 S-CCD 2.0 建模，用卡尔曼滤波逐次更新植被指数曲线。',image:'field-update.svg'},
+    {title:'阶段识别',label:'植被指数 EVI',text:'依据 EVI 曲线峰谷划分生长周期，按相对振幅识别作物生长阶段。',image:'field-season.svg'},
+    {title:'省域制图',label:'30 米分辨率',text:'浙江省 30 米作物分布图 · 2025 年上半年作物底图（左）与 2026 年 10 月 20 日晚稻分布（右）。',image:'field-atlas.webp'},
+    {title:'六期监测',label:'有效长势覆盖率',text:'2026 年六期监测覆盖 220 万余块耕地，各期有效长势覆盖率为 97.50%–98.02%。',image:'field-coverage.svg'}
+  ]}
+];
+for (const set of fieldCollections) for (const item of set.items) item.alt = item.title+'，'+item.text;
+
+function makeShowcase(root,groups) {
+  const get = selector => root.querySelector(selector);
+  const stage = get('.show-stage'), image = stage.querySelector('img'), list = get('.show-list');
+  const play = get('.autoplay'), note = get('figcaption span');
+  let choice = 0, current = 0, items, auto = false, inView = true, timer;
+  const two = n => String(n).padStart(2,'0');
+  function schedule() {
+    clearInterval(timer);
+    if (auto && inView && !document.hidden) timer = setInterval(()=>select(current+1,true),6200);
+  }
+  function playback(value) {
+    auto = value;
+    play.title = auto ? '暂停轮播' : '自动播放';
+    play.textContent = auto ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label',play.title);
+    note.setAttribute('aria-live',auto?'off':'polite');
+    schedule();
+  }
+  function select(position,automatic=false) {
+    if (!automatic) playback(false);
+    current = (position+items.length)%items.length;
+    const item = items[current];
+    image.src = item.image;
+    image.alt = item.alt;
+    stage.setAttribute('aria-label','放大查看'+item.title);
+    stage.classList.toggle('atlas',item.image.endsWith('.webp'));
+    get('.count').textContent = two(current+1)+' / '+two(items.length);
+    note.textContent = item.text;
+    Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+    if (!reduceMotion.matches) image.animate([{opacity:.55},{opacity:1}],{duration:230});
+  }
+  const sets = groups.map((g,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=g.name;
+    btn.onclick=()=>openSet(i);
+    get('.show-switch').append(btn);
+    return btn;
+  });
+  function openSet(i) {
+    choice = i;
+    items = groups[i].items;
+    sets.forEach((button,k)=>button.setAttribute('aria-pressed',String(k===choice)));
+    list.replaceChildren();
+    for (const [k,item] of items.entries()) {
+      const b = document.createElement('button'),thumb = new Image();
+      thumb.alt=''; thumb.src=item.image;thumb.decoding='async';
+      const name=document.createElement('strong'),label=document.createElement('small');
+      name.textContent=item.title;label.textContent=item.label;
+      b.setAttribute('aria-label','第'+(k+1)+'张，'+item.title);
+      b.append(thumb,name,label);
+      b.onclick=()=>select(k);
+      list.append(b);
+    }
+    select(0);
+  }
+  function openViewer(){
+    playback(false);
+    fieldViewer(items,current,select);
+  }
+  get('.previous').onclick=()=>select(current-1);
+  get('.next').onclick=()=>select(current+1);
+  play.onclick=()=>playback(!auto);
+  stage.onclick=get('.see-full').onclick=openViewer;
+  root.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    select(current+(e.key==='ArrowLeft'?-1:1));
+  };
+  let start;
+  stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>Math.max(38,Math.abs(dy))) {
+      e.preventDefault();
+      select(current+(dx<0?1:-1));
+    }
+    start=null;
+  },{passive:false});
+  document.addEventListener('visibilitychange',schedule);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting; schedule();
+  },{threshold:.2}).observe(stage);
+  openSet(0);
+}
+
 function makeGallery(figure) {
   const group = figure.dataset.gallery;
+  if (group === 'field') return makeShowcase(figure,fieldCollections);
   const items = galleries[group];
   const profile = group === 'profile' && !items.every(item => item.image);
   const track = document.createElement('div');
   track.className = 'track';
-  const field = group === 'field';
-  let timer, autoplay = false, visible = false;
-  if (!profile) items.forEach((item,i) => track.append(createSlide(item, field ? () => {
-    togglePlay(false);
-    fieldViewer(items,i,goTo);
-  } : null)));
+  if (!profile) items.forEach(item => track.append(createSlide(item)));
   const controls = document.createElement('div');
   controls.className = 'controls';
   controls.innerHTML = `<span class="count"></span><div class="points"></div>
@@ -190,9 +285,6 @@ function makeGallery(figure) {
     }
     controls.querySelector('.count').textContent = '0' + (index+1) + ' / 0' + items.length;
     points.forEach((button,number) => button.setAttribute('aria-pressed', String(number === index)));
-    if (field) Array.from(track.children).forEach((slide,i) => {
-      slide.querySelector('button').tabIndex = i === index ? 0 : -1;
-    });
     const heading = document.createElement('b');
     heading.textContent = item.title;
     caption.replaceChildren(heading, item.text);
@@ -205,42 +297,7 @@ function makeGallery(figure) {
       caption.append(credit);
     }
   }
-  function schedule() {
-    clearInterval(timer);
-    if (visible && autoplay && !document.hidden)
-      timer = setInterval(() => goTo(index+1,true),7500);
-  }
-  function togglePlay(value) {
-    autoplay = value;
-    play.textContent = value ? 'Ⅱ' : '▶';
-    play.title = value ? '暂停轮播' : '自动播放';
-    play.setAttribute('aria-label', play.title);
-    caption.setAttribute('aria-live', value ? 'off' : 'polite');
-    schedule();
-  }
-  let play;
-  if (field) {
-    play = document.createElement('button');
-    play.className = 'autoplay';
-    controls.insertBefore(play,previous);
-    play.onclick = () => togglePlay(!autoplay);
-    togglePlay(false);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio > .25;
-        schedule();
-      }, {threshold:[0,.26]}).observe(figure);
-    } else visible = true;
-    document.addEventListener('visibilitychange',schedule);
-    track.addEventListener('pointerdown',() => togglePlay(false));
-    track.addEventListener('wheel',e => { if (e.deltaX) togglePlay(false); },{passive:true});
-    const stamp = document.createElement('small');
-    stamp.className = 'field-source';
-    stamp.textContent = '禾脉系统实景 · 数据更新于 2026 年 12 月 17 日';
-    figure.append(stamp);
-  }
-  function goTo(position, auto = false) {
-    if (field && !auto) togglePlay(false);
+  function goTo(position) {
     const target = (position + items.length) % items.length;
     if (profile) return display(target);
     const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
